@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord Finder</title>
+<meta name="theme-color" content="#12201f">
+<meta name="apple-mobile-web-app-title" content="Chords">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Chord Finder</h1>
+  <div class="sources">
+    <button id="mic" class="primary">Listen with microphone</button>
+    <button id="tab">Listen to a browser tab</button>
+    <button id="pick">Open audio file</button>
+    <input id="file" type="file" accept="audio/*,video/*" hidden>
+    <button id="stop" hidden>Stop</button>
+  </div>
+  <div class="level" id="level" title="Input level"><i></i></div>
+</header>
+
+<p id="message" role="status"></p>
+<audio id="player" controls hidden></audio>
+
+<main>
+  <section class="now" aria-label="Current chord">
+    <div id="chord" class="chord idle">Play something</div>
+    <p id="detail" class="detail">Choose a source above and the chord appears here as it sounds.</p>
+    <div id="matches" class="matches" aria-label="Other matches"></div>
+  </section>
+  <section class="shapes" id="shapes" aria-label="How to play it">
+    <svg id="guitar" viewBox="0 0 190 210" role="img"></svg>
+    <svg id="piano" viewBox="0 0 280 104" role="img"></svg>
+  </section>
+</main>
+
+<section class="heard" aria-label="Notes heard"><div id="notes" class="notes"></div></section>
+
+<section class="history">
+  <div class="bar">
+    <h2>Progression</h2>
+    <label>Mode
+      <select id="mode"><option value="melody">Chords and melody</option><option value="chords">Chords only</option></select>
+    </label>
+    <label>Chords
+      <select id="vocabulary"><option value="full">All types</option><option value="basic">Major and minor only</option></select>
+    </label>
+    <label>Response
+      <select id="response"><option value="fast">Fast</option><option value="balanced" selected>Balanced</option><option value="steady">Steady</option></select>
+    </label>
+    <label>Names
+      <select id="names"><option value="sharps">Sharps ♯</option><option value="flats">Flats ♭</option></select>
+    </label>
+    <button id="copy">Copy</button>
+    <button id="clear">Clear</button>
+  </div>
+  <ol id="timeline" class="timeline"></ol>
+</section>
+</body>
+</html>

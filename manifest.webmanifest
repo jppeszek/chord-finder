@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Chord Finder",
+  "short_name": "Chords",
+  "description": "Shows the chord being played, in real time.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12201f",
+  "theme_color": "#12201f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
